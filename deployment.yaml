@@ -2,8 +2,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: booking-service
-  labels:
-    app: booking-service
+  namespace: default
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"  # ← Add this
+    
 spec:
   replicas: 1
   selector:
