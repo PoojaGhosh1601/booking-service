@@ -29,8 +29,6 @@ jobs:
       - name: login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v1
-        with:
-          aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Build tag and push Docker image to Amazon ECR
         id: build-image
