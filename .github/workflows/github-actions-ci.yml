@@ -4,6 +4,13 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      replace_service:
+        description: Delete the existing Service before recreating it with the NLB
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   deploy:
@@ -44,6 +51,10 @@ jobs:
       - name: Update kube config
         run: |
           aws eks update-kubeconfig --region ${{ secrets.AWS_REGION }} --name ${{ secrets.EKS_CLUSTER_NAME }}
+
+      - name: Delete existing Service for NLB replacement
+        if: github.event_name == 'workflow_dispatch' && inputs.replace_service
+        run: kubectl delete service booking-service -n default --ignore-not-found=true
 
       - name: Deploy to EKS
         run: |
